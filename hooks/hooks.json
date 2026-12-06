@@ -1,0 +1,10 @@
+{
+  "description": "Sends Claude Code's state to Clawd over Wi-Fi and USB",
+  "hooks": {
+    "SessionStart":     [{ "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/claude-code/clawd-notify.sh\" idle" }] }],
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/claude-code/clawd-notify.sh\" working" }] }],
+    "PostToolUse":      [{ "matcher": "*", "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/claude-code/clawd-notify.sh\" working" }] }],
+    "Notification":     [{ "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/claude-code/clawd-notify.sh\" waiting" }] }],
+    "Stop":             [{ "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/claude-code/clawd-notify.sh\" done" }] }]
+  }
+}

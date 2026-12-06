@@ -1,0 +1,101 @@
+#!/bin/sh
+# Talk to Clawd from the command line (used by the Clawd plugin's skills).
+#
+#   clawd find                     where Clawd is: USB port and Wi-Fi address, and its current state
+#   clawd state                    Clawd's state over Wi-Fi (JSON)
+#   clawd send STATE [MESSAGE]     show working|waiting|done|idle, over Wi-Fi and USB
+#   clawd chime [SECONDS]          "needs you" chime every 3 s (default 60 s), then back to idle
+#   clawd volume 0|1|2|3           sound off / low / medium / high          (Wi-Fi)
+#   clawd view next|prev           swipe to the next/previous view           (Wi-Fi or USB)
+#   clawd view eyes|squish|status|clock|info|settings                        (Wi-Fi)
+#   clawd backlight on|off                                                   (Wi-Fi)
+#   clawd birthday                 play the Happy Birthday show              (Wi-Fi or USB)
+#
+# Same settings as the hook: CLAWD_HOST (default clawd.local), CLAWD_PORT (USB port, or "none").
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+NOTIFY="$HERE/../claude-code/clawd-notify.sh"
+HOST="${CLAWD_HOST:-clawd.local}"
+
+usb_ports() {
+  if [ -n "$CLAWD_PORT" ]; then [ "$CLAWD_PORT" != none ] && echo "$CLAWD_PORT"; return; fi
+  case "$(uname -s)" in
+    Darwin) ls /dev/cu.usbmodem* 2>/dev/null ;;
+    Linux)  ls /dev/serial/by-id/*[Ee]spressif* 2>/dev/null ;;
+  esac
+}
+
+# GET a path on Clawd; prints the reply, fails if Clawd can't be reached
+wifi() { curl -4 -s -f -m 4 "$@"; }
+
+# Write one line to every USB port that looks like Clawd; fails if there is none
+usb_line() {
+  sent=1
+  for p in $(usb_ports); do
+    [ -w "$p" ] || continue
+    case "$(uname -s)" in Darwin) stty -f "$p" -hupcl ;; *) stty -F "$p" -hupcl ;; esac 2>/dev/null
+    printf '%s\n' "$1" >> "$p" && sent=0
+  done
+  return $sent
+}
+
+send() {   # send STATE MESSAGE  (both routes, through the same script the hooks use)
+  msg=$(printf '%s' "$2" | tr -d '"\\')
+  printf '{"message":"%s","cwd":"%s"}' "$msg" "$PWD" | sh "$NOTIFY" "$1"
+}
+
+need_wifi() {
+  echo "Clawd isn't reachable over Wi-Fi at $HOST, and this needs Wi-Fi." >&2
+  echo "Check Clawd is on your Wi-Fi (Info view shows its IP), then set CLAWD_HOST=<that IP>." >&2
+  exit 1
+}
+
+cmd="$1"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  find)
+    ports=$(for p in $(usb_ports); do [ -w "$p" ] && echo "$p"; done)
+    if [ -n "$ports" ]; then echo "USB:   $ports"; else echo "USB:   not plugged into this computer"; fi
+    if st=$(wifi "http://$HOST/state"); then
+      ip=$(dscacheutil -q host -a name "$HOST" 2>/dev/null | sed -n 's/^ip_address: //p' | head -1)
+      [ -z "$ip" ] && ip=$(getent hosts "$HOST" 2>/dev/null | cut -d' ' -f1)
+      echo "Wi-Fi: http://$HOST${ip:+ ($ip)}"
+      echo "State: $st"
+    else
+      echo "Wi-Fi: not reachable at $HOST"
+    fi
+    [ -z "$ports" ] && [ -z "$st" ] && exit 1
+    exit 0 ;;
+  state)
+    wifi "http://$HOST/state" || need_wifi; echo ;;
+  send)
+    case "$1" in working|waiting|done|idle) ;; *) echo "usage: clawd send working|waiting|done|idle [MESSAGE]" >&2; exit 2 ;; esac
+    send "$1" "$2"; sleep 1; echo "sent $1" ;;
+  chime)
+    secs="${1:-60}"; n=$(( (secs + 2) / 3 )); i=1
+    trap 'send idle "Chime test stopped"; exit 0' INT TERM
+    while [ $i -le $n ]; do
+      send waiting "Chime test $i of $n"
+      i=$((i + 1)); sleep 3
+    done
+    send idle "Chime test finished"; sleep 1; echo "chime test finished" ;;
+  volume)
+    case "$1" in 0|1|2|3) ;; *) echo "usage: clawd volume 0|1|2|3  (off, low, medium, high)" >&2; exit 2 ;; esac
+    wifi "http://$HOST/volume?v=$1" >/dev/null || need_wifi; echo "volume set to $1" ;;
+  view)
+    case "$1" in
+      next|prev)
+        d=1; [ "$1" = prev ] && d=-1
+        wifi "http://$HOST/view?dir=$d" >/dev/null || usb_line "view:$1" || need_wifi ;;
+      eyes|squish|status|clock|info|settings)
+        wifi "http://$HOST/view?to=$1" >/dev/null || need_wifi ;;
+      *) echo "usage: clawd view next|prev|eyes|squish|status|clock|info|settings" >&2; exit 2 ;;
+    esac
+    echo "view: $1" ;;
+  backlight)
+    case "$1" in on) v=1 ;; off) v=0 ;; *) echo "usage: clawd backlight on|off" >&2; exit 2 ;; esac
+    wifi "http://$HOST/backlight?on=$v" >/dev/null || need_wifi; echo "backlight $1" ;;
+  birthday)
+    wifi "http://$HOST/birthday" >/dev/null || usb_line birthday || need_wifi; echo "birthday show started" ;;
+  *)
+    sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; [ -z "$cmd" ] || [ "$cmd" = help ] || exit 2 ;;
+esac

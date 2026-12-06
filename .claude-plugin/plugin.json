@@ -1,0 +1,9 @@
+{
+  "name": "clawd",
+  "version": "1.0.0",
+  "description": "Connects Clawd, the touch-screen desk companion, to Claude Code: a status light while Claude works, a \"Claude needs you\" alert with a chime, and skills to test and control Clawd.",
+  "author": { "name": "cliddy1005" },
+  "homepage": "https://clawd.beerbot.uk",
+  "repository": "https://github.com/cliddy1005/clawd-helpers",
+  "keywords": ["clawd", "hardware", "notifications", "esp32"]
+}

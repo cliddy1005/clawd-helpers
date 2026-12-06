@@ -14,3 +14,11 @@ sleep 1
 kill $W; wait $W 2>/dev/null
 echo; echo "Wi-Fi received:"; cat /tmp/clawd-wifi.log
 echo; echo "USB received:"; cat "$USB"
+echo; echo "== bin/clawd"
+: > "$USB"; python3 sink.py 18080 > /tmp/clawd-wifi.log 2>&1 & W=$!
+sleep 1
+CLAWD_HOST=127.0.0.1:18080 CLAWD_PORT="$USB" sh ../bin/clawd send done "Test from bin/clawd"
+CLAWD_HOST=127.0.0.1:18080 CLAWD_PORT="$USB" sh ../bin/clawd volume 2
+kill $W; wait $W 2>/dev/null
+echo "Wi-Fi received:"; cat /tmp/clawd-wifi.log
+echo "USB received:"; cat "$USB"

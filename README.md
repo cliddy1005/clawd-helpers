@@ -15,7 +15,33 @@ Full guides: [user guide](https://clawd.beerbot.uk) · [build guide](https://cla
 
 ## Install
 
-On the computer that runs Claude Code (Mac or Linux):
+### Claude Code plugin (recommended)
+
+In Claude Code, run:
+
+```
+/plugin install clawd --marketplace cliddy1005/clawd-helpers
+```
+
+or, on older versions of Claude Code:
+
+```
+/plugin marketplace add cliddy1005/clawd-helpers
+/plugin install clawd@clawd-helpers
+```
+
+The plugin brings the same five hooks as the installer below, plus two skills you can ask Claude about in plain words:
+
+| Skill | Ask things like |
+|---|---|
+| `clawd` | "Is Clawd connected?", "turn Clawd's sound down to low", "show the clock on Clawd", "play the birthday show" |
+| `clawd-test` | "test Clawd", "play test chimes so I can set the speaker knob", "Clawd's speaker is whining" |
+
+Updates arrive with `/plugin update clawd`. If you used `install.sh` before, remove its five `clawd-notify.sh` hooks from `~/.claude/settings.json` so each event is sent once (Clawd ignores the doubles, but there's no need for them).
+
+### Installer script
+
+Use this for opencode, or for Claude Code without the plugin. On the computer that runs Claude Code (Mac or Linux):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/cliddy1005/clawd-helpers/main/install.sh | sh
@@ -101,6 +127,10 @@ Clawd flashes the alert and chimes; tap the screen to dismiss. Try `working`, `d
 
 | Path | What it does |
 |---|---|
+| `.claude-plugin/` | Claude Code plugin and marketplace manifests |
+| `hooks/hooks.json` | The plugin's hooks (the same five as `settings-snippet.json`) |
+| `skills/clawd/`, `skills/clawd-test/` | The plugin's skills: find and control Clawd; test it and sort out speaker problems |
+| `bin/clawd` | Command-line control used by the skills: `find`, `state`, `send`, `chime`, `volume`, `view`, `backlight`, `birthday`. Run it with no arguments for help |
 | `install.sh` | One-step installer |
 | `claude-code/clawd-notify.sh` | Hook script. Reads Claude Code's event JSON and sends state, message and project to Clawd over Wi-Fi and USB. Returns immediately, so it never slows Claude down |
 | `claude-code/settings-snippet.json` | The hooks: `SessionStart`, `UserPromptSubmit`, `PostToolUse`, `Notification`, `Stop` |

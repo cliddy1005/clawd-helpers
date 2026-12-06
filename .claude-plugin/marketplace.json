@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "clawd-helpers",
+  "description": "Clawd desk companion for Claude Code",
+  "owner": { "name": "cliddy1005" },
+  "plugins": [
+    {
+      "name": "clawd",
+      "description": "Status light, \"Claude needs you\" alerts and chimes on Clawd, plus skills to test and control it.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
