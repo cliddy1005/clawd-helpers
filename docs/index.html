@@ -89,7 +89,7 @@ ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){.pulse,.flash{animation:none}}
 
 /* mini screens, 4:3 like the real panel */
-.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .view{display:flex;flex-direction:column;gap:5px;min-width:0}
 .scr{aspect-ratio:4/3;border-radius:6px;border:3px solid #2b2b30;position:relative;overflow:hidden;background:var(--screen-bg);color:#fff;font-family:var(--mono)}
 .scr.eyes{background:var(--screen-orange)}
@@ -99,6 +99,9 @@ ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 .scr .big{position:absolute;left:8%;font-family:var(--display);font-weight:700;color:var(--s-work);font-size:clamp(.85rem,2.6vw,1.25rem)}
 .scr .clock{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1rem,3.6vw,1.7rem)}
 .scr .bar{position:absolute;top:0;left:0;right:0;height:4%;background:var(--s-work)}
+.scr.photo{background:linear-gradient(#7fb4e0 0 55%,#5e9a4f 55%)}
+.scr.photo .sun{position:absolute;top:14%;right:16%;width:14%;aspect-ratio:1;border-radius:50%;background:#f6d36b}
+.scr.photo .hill{position:absolute;bottom:0;left:-10%;width:70%;height:62%;border-radius:50% 50% 0 0;background:#3f7a3a}
 .scr .lvl{position:absolute;bottom:22%;width:12%;border-radius:2px;background:var(--s-done)}
 .view b{font-family:var(--display);font-size:1.1rem}
 .view span{font-size:.86rem;color:var(--muted)}
@@ -133,7 +136,7 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
     <h1>Meet Clawd</h1>
     <p>Your new desk companion. Clawd blinks and glances around, chirps when you pet it, and lights up to tell you what Claude Code is doing, with a chime when Claude needs you.</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#setup">Set up</a><a href="#light">Status light</a><a href="#touch">Touch</a><a href="#phone">Phone page</a><a href="#help">Help</a>
+      <a href="#setup">Set up</a><a href="#light">Status light</a><a href="#touch">Touch</a><a href="#phone">Phone page</a><a href="#photos">Photos</a><a href="#help">Help</a>
     </nav>
   </div>
   <img src="img/clawd.png" alt="Clawd, a small orange creature with a screen for a face, showing two eyes" width="1200" height="820">
@@ -201,6 +204,7 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
     <ul class="rows">
       <li><b>Tap</b><span>Pet Clawd. It squishes its eyes and chirps.</span></li>
       <li><b>Swipe</b><span>Left or right to change view.</span></li>
+      <li><b>Tap a photo</b><span>In the Photos view, skip to the next photo.</span></li>
       <li><b>Hold</b><span>Jump straight to the Claude status view.</span></li>
       <li><b>Tap an alert</b><span>Dismiss "Claude needs you".</span></li>
     </ul>
@@ -217,7 +221,7 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
 
   <section class="card wide">
     <h2>Views</h2>
-    <p class="muted">Swipe to go round them in order: face, Claude Code, clock, sound.</p>
+    <p class="muted">Swipe to go round them in order: face, Claude Code, clock, photos, sound.</p>
     <div class="views">
       <div class="view">
         <div class="scr eyes" aria-hidden="true"><i></i><i></i></div>
@@ -232,7 +236,11 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
         <b>Clock</b><span>UK time, once Clawd is on Wi-Fi.</span>
       </div>
       <div class="view">
-        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">SETTINGS</span><span class="t" style="top:36%;color:#fff">Sound  High</span><span class="lvl" style="left:8%;height:12%"></span><span class="lvl" style="left:24%;height:20%"></span><span class="lvl" style="left:40%;height:28%"></span><span class="t" style="top:84%;color:#fff">clawd.local 192.168.1.42</span></div>
+        <div class="scr photo" aria-hidden="true"><span class="sun"></span><span class="hill"></span></div>
+        <b>Photos</b><span>Your photos as a slideshow. Tap for the next one.</span>
+      </div>
+      <div class="view">
+        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">SETTINGS</span><span class="t" style="top:36%;color:#fff">Sound  High</span><span class="lvl" style="left:8%;height:12%"></span><span class="lvl" style="left:24%;height:20%"></span><span class="lvl" style="left:40%;height:28%"></span><span class="t" style="top:84%;color:#fff">clawd.local</span></div>
         <b>Sound</b><span>Tap to change the sound level. Also shows Clawd's address.</span>
       </div>
     </div>
@@ -245,11 +253,26 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
     <ul class="plain">
       <li>Pet Clawd, change its face colour and how lively it is</li>
       <li>Draw on its screen with your finger, or type messages onto it</li>
+      <li>Add your own photos and play them as a slideshow on Clawd</li>
       <li>Set a startup screen: your own text and colours, or a photo</li>
       <li>Change the sound level and turn the screen off for the night</li>
       <li>Change Clawd's Wi-Fi, or replay the birthday show</li>
     </ul>
     <p class="note">If <code class="i">clawd.local</code> doesn't open, swipe to Clawd's sound view and type the number it shows (like <code class="i">192.168.1.42</code>) into your browser instead.</p>
+  </section>
+
+  <section id="photos" class="card wide">
+    <h2>Photos</h2>
+    <p>Clawd can keep up to 12 of your photos and show them in turn. Add them from the phone page, under <b>Photos</b>.</p>
+    <ul class="rows">
+      <li><b>Add</b><span>Tap <b>Add photos</b> and pick one or several. Your phone shrinks and crops each one to fit Clawd's screen before sending it. Large photos are fine.</span></li>
+      <li><b>Play</b><span>Tap <b>Play slideshow on Clawd</b>, or swipe to the Photos view on Clawd itself.</span></li>
+      <li><b>Speed</b><span>Under <b>Change photo every</b>, choose 5 s, 10 s, 30 s or 1 min. Clawd remembers it.</span></li>
+      <li><b>Show one</b><span>Tap a thumbnail and Clawd shows that photo straight away.</span></li>
+      <li><b>Startup</b><span>Tap a thumbnail, then <b>Use at startup</b>, to see that photo whenever Clawd switches on.</span></li>
+      <li><b>Delete</b><span>Tap a thumbnail, then <b>Delete</b>.</span></li>
+    </ul>
+    <p class="note">The page says how much room is left. If it says Clawd is full, delete a photo or two to make space.</p>
   </section>
 </div>
 

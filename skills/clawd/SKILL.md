@@ -17,7 +17,7 @@ sh "${CLAUDE_PLUGIN_ROOT}/bin/clawd" <command>
 | `state` | Prints Clawd's state as JSON (`vol` 0–3, `snd`, `bl` backlight, `cc` status, `wifi`) | Wi-Fi |
 | `volume 0\|1\|2\|3` | Sound off / low / medium / high (saved on Clawd) | Wi-Fi |
 | `view next\|prev` | Swipes to the next or previous view | Wi-Fi or USB |
-| `view eyes\|squish\|status\|clock\|info\|settings` | Jumps to a view. Swiping goes face (eyes) → Claude Code (status) → clock → sound (settings); info is only reachable this way | Wi-Fi |
+| `view eyes\|squish\|status\|clock\|photos\|info\|settings` | Jumps to a view. Swiping goes face (eyes) → Claude Code (status) → clock → photos → sound (settings); info is only reachable this way | Wi-Fi |
 | `backlight on\|off` | Turns the screen light on or off | Wi-Fi |
 | `birthday` | Plays the Happy Birthday show (it's loud) | Wi-Fi or USB |
 | `send working\|waiting\|done\|idle [message]` | Shows a status by hand | Wi-Fi or USB |

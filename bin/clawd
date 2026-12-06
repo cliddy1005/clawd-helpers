@@ -7,7 +7,7 @@
 #   clawd chime [SECONDS]          "needs you" chime every 3 s (default 60 s), then back to idle
 #   clawd volume 0|1|2|3           sound off / low / medium / high          (Wi-Fi)
 #   clawd view next|prev           swipe to the next/previous view           (Wi-Fi or USB)
-#   clawd view eyes|squish|status|clock|info|settings                        (Wi-Fi)
+#   clawd view eyes|squish|status|clock|photos|info|settings                        (Wi-Fi)
 #   clawd backlight on|off                                                   (Wi-Fi)
 #   clawd birthday                 play the Happy Birthday show              (Wi-Fi or USB)
 #
@@ -86,9 +86,9 @@ case "$cmd" in
       next|prev)
         d=1; [ "$1" = prev ] && d=-1
         wifi "http://$HOST/view?dir=$d" >/dev/null || usb_line "view:$1" || need_wifi ;;
-      eyes|squish|status|clock|info|settings)
+      eyes|squish|status|clock|photos|info|settings)
         wifi "http://$HOST/view?to=$1" >/dev/null || need_wifi ;;
-      *) echo "usage: clawd view next|prev|eyes|squish|status|clock|info|settings" >&2; exit 2 ;;
+      *) echo "usage: clawd view next|prev|eyes|squish|status|clock|photos|info|settings" >&2; exit 2 ;;
     esac
     echo "view: $1" ;;
   backlight)
