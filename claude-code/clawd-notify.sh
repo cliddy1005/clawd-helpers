@@ -19,6 +19,15 @@ MSG=$(printf '%s' "$INPUT" | sed -n 's/.*"message"[[:space:]]*:[[:space:]]*"\([^
 CWD=$(printf '%s' "$INPUT" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 PROJECT=$(basename "${CWD:-$PWD}")
 
+# Claude Code also sends a Notification when a finished reply has sat unanswered for a minute
+# ("Claude is waiting for your input"). Claude isn't blocked then, so keep Clawd as it is
+# (green, done) and only alert for real requests such as permission prompts.
+if [ "$STATE" = waiting ]; then
+  case "$INPUT" in
+    *'"notification_type"'*'"idle_prompt"'*|*"waiting for your input"*) exit 0 ;;
+  esac
+fi
+
 # Wi-Fi. -4: macOS otherwise waits ~5 s for an IPv6 answer to "clawd.local" that never comes.
 ( curl -4 -s -m 2 -o /dev/null -G "http://$HOST/cc" \
     --data-urlencode "state=$STATE" \
