@@ -107,7 +107,7 @@ export CLAWD_PORT=none                  # never use USB
 ```
 
 **Wi-Fi.** Use this when Clawd sits away from the computer, powered by any charger. Put Clawd on your home Wi-Fi: join Clawd's own network `Clawd` (password `clawd1234`), open `http://192.168.4.1/setup` and enter your Wi-Fi details. Your computer then reaches it at `clawd.local`.
-If `.local` names don't work on your network, swipe to Clawd's Info view for its IP address and set:
+If `.local` names don't work on your network, swipe to Clawd's sound (Settings) view for its IP address and set:
 
 ```sh
 export CLAWD_HOST=192.168.1.42   # your Clawd's IP

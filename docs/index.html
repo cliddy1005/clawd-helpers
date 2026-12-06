@@ -89,7 +89,7 @@ ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){.pulse,.flash{animation:none}}
 
 /* mini screens, 4:3 like the real panel */
-.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .view{display:flex;flex-direction:column;gap:5px;min-width:0}
 .scr{aspect-ratio:4/3;border-radius:6px;border:3px solid #2b2b30;position:relative;overflow:hidden;background:var(--screen-bg);color:#fff;font-family:var(--mono)}
 .scr.eyes{background:var(--screen-orange)}
@@ -209,7 +209,7 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
   <section id="sound" class="card">
     <h2>Sound</h2>
     <ul class="rows">
-      <li><b>Level</b><span>Swipe to Settings and tap to step through High, Medium, Low and Off. Clawd remembers it.</span></li>
+      <li><b>Level</b><span>Swipe to the sound view and tap to step through High, Medium, Low and Off. Clawd remembers it.</span></li>
       <li><b>Knob</b><span>The small knob on the speaker inside the back sets the loudest it can go. Turn it with a small screwdriver.</span></li>
     </ul>
     <p class="muted">Ask Claude to <b>"play test chimes on Clawd"</b> while you turn the knob.</p>
@@ -217,26 +217,23 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
 
   <section class="card wide">
     <h2>Views</h2>
+    <p class="muted">Swipe to go round them in order: face, Claude Code, clock, sound.</p>
     <div class="views">
       <div class="view">
         <div class="scr eyes" aria-hidden="true"><i></i><i></i></div>
-        <b>Eyes</b><span>Clawd's face. Tap to pet.</span>
+        <b>Face</b><span>Clawd's eyes. Tap to pet.</span>
       </div>
       <div class="view">
         <div class="scr" aria-hidden="true"><span class="bar"></span><span class="t" style="top:12%">CLAUDE CODE</span><span class="big" style="top:28%">Working...</span><span class="t" style="top:62%">my-project</span><span class="t" style="top:80%">for 2m 14s</span></div>
-        <b>Claude status</b><span>State, project and Claude's last message.</span>
+        <b>Claude Code</b><span>State, project and Claude's last message.</span>
       </div>
       <div class="view">
         <div class="scr" aria-hidden="true"><span class="clock">09:41</span></div>
         <b>Clock</b><span>UK time, once Clawd is on Wi-Fi.</span>
       </div>
       <div class="view">
-        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">ON HOME WI-FI</span><span class="t" style="top:34%;color:#fff">clawd.local</span><span class="t" style="top:52%;color:#fff">192.168.1.42</span><span class="t" style="top:78%">USB: connected</span></div>
-        <b>Info</b><span>Wi-Fi, address and USB link.</span>
-      </div>
-      <div class="view">
-        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">SETTINGS</span><span class="t" style="top:36%;color:#fff">Sound  High</span><span class="lvl" style="left:8%;height:12%"></span><span class="lvl" style="left:24%;height:20%"></span><span class="lvl" style="left:40%;height:28%"></span></div>
-        <b>Settings</b><span>Tap to change the sound level.</span>
+        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">SETTINGS</span><span class="t" style="top:36%;color:#fff">Sound  High</span><span class="lvl" style="left:8%;height:12%"></span><span class="lvl" style="left:24%;height:20%"></span><span class="lvl" style="left:40%;height:28%"></span><span class="t" style="top:84%;color:#fff">clawd.local 192.168.1.42</span></div>
+        <b>Sound</b><span>Tap to change the sound level. Also shows Clawd's address.</span>
       </div>
     </div>
   </section>
@@ -252,7 +249,7 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
       <li>Change the sound level and turn the screen off for the night</li>
       <li>Change Clawd's Wi-Fi, or replay the birthday show</li>
     </ul>
-    <p class="note">If <code class="i">clawd.local</code> doesn't open, swipe to Clawd's Info view and type the number it shows (like <code class="i">192.168.1.42</code>) into your browser instead.</p>
+    <p class="note">If <code class="i">clawd.local</code> doesn't open, swipe to Clawd's sound view and type the number it shows (like <code class="i">192.168.1.42</code>) into your browser instead.</p>
   </section>
 </div>
 
@@ -275,7 +272,7 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
       <summary>The light doesn't change when Claude works</summary>
       <div>
         <p>Restart Claude Code after installing the plugin, then ask Claude to <b>"test Clawd"</b>. It finds out whether Clawd can be reached over Wi-Fi or USB and tells you what to fix.</p>
-        <p>If <code class="i">clawd.local</code> doesn't work on your network, tell Claude the number on Clawd's Info view: it can set Clawd's address for you.</p>
+        <p>If <code class="i">clawd.local</code> doesn't work on your network, tell Claude the number on Clawd's sound view: it can set Clawd's address for you.</p>
       </div>
     </details>
     <details>
@@ -287,13 +284,13 @@ footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-d
     <details>
       <summary>No sound</summary>
       <div>
-        <p>Swipe to Settings and tap until it says High. If it's still quiet, turn the knob on the speaker inside the back.</p>
+        <p>Swipe to the sound view and tap until it says High. If it's still quiet, turn the knob on the speaker inside the back.</p>
       </div>
     </details>
     <details>
       <summary>Start Wi-Fi again from scratch</summary>
       <div>
-        <p>Open <code class="i">clawd.local/forget</code> (or the number from the Info view, then <code class="i">/forget</code>). Clawd forgets your Wi-Fi and makes its own "Clawd" network again, ready for step 2.</p>
+        <p>Open <code class="i">clawd.local/forget</code> (or the number from the sound view, then <code class="i">/forget</code>). Clawd forgets your Wi-Fi and makes its own "Clawd" network again, ready for step 2.</p>
       </div>
     </details>
   </div>
