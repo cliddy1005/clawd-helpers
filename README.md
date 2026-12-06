@@ -11,7 +11,7 @@ It works over **Wi-Fi** or simply **plugged into your computer by USB**, and not
 | Asks permission or waits for your reply | "Claude needs you" alert and chime |
 | Finished | Green light, done chime and a happy squish |
 
-Full guides: [user guide](https://clawd.beerbot.uk) · [build guide](https://clawd.beerbot.uk/build)
+Full guides: [user guide](https://cliddy1005.github.io/clawd-helpers/) · [build guide](https://clawd.beerbot.uk/build)
 
 ## Install
 

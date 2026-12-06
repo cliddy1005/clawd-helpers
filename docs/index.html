@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clawd · User guide</title>
+<meta name="description" content="Set up and use Clawd, the desk companion that shows what Claude Code is doing.">
+<meta name="theme-color" content="#e2742a">
+<link rel="icon" href="img/clawd.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: phone-first handover guide, opened from an NFC tag.
+   Hero → three numbered set-up steps → reference cards (light, touch, views, phone page, sound) → troubleshooting → care. */
+:root{
+  --bg:#f4f6f3; --panel:#ffffff; --fg:#1b2622; --muted:#5b6b64; --line:#d8e0db;
+  --accent:#c85a18; --accent-fill:#e2742a; --mat-soft:#e3eee9; --screen-bg:#0a0c10; --screen-orange:#da5a1c;
+  --s-idle:#6ea0ff; --s-work:#ffb000; --s-wait:#f03c3c; --s-done:#50dc82;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#111816; --panel:#18211e; --fg:#e4ebe7; --muted:#9aaba3; --line:#2a3833;
+  --accent:#f08a43; --accent-fill:#e2742a; --mat-soft:#1d2d28; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,11vw,4.2rem)}
+h2{font-size:1.6rem}
+h3{font-size:1.25rem}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-text p{color:var(--muted);font-size:1.08rem;max-width:42ch}
+.hero img{width:100%;height:auto;border-radius:10px;display:block}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.jump a{font-size:.9rem;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:999px}
+
+/* sections and cards */
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card.wide{grid-column:1/-1}
+
+/* set-up steps */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:step}
+.step{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step>*,section,.hero>*{min-width:0}
+.step::before{content:counter(step);width:44px;height:44px;border-radius:50%;background:var(--accent-fill);color:#fff;font-family:var(--display);font-weight:700;font-size:1.5rem;display:grid;place-items:center}
+.step .card{gap:10px}
+.step ol,.step ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;background:var(--accent-fill);color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.note{font-size:.92rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.or{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* code with copy button */
+.code{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--mat-soft)}
+.code code{flex:1;min-width:0;padding:10px 12px;font-family:var(--mono);font-size:.8rem;overflow-x:auto;white-space:nowrap;align-self:center}
+.code button{border:0;border-left:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.85rem;font-weight:600;padding:0 14px;cursor:pointer;min-width:72px}
+code.i{font-family:var(--mono);font-size:.86em;background:var(--mat-soft);padding:1px 6px;border-radius:4px}
+
+/* reference rows */
+.rows{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline}
+.rows b{font-family:var(--display);font-size:1.15rem}
+.rows span{color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+
+/* status lights */
+.lights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.light{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lamp{width:22px;height:22px;border-radius:50%}
+.light b{font-family:var(--display);font-size:1.15rem}
+.light span{font-size:.88rem;color:var(--muted)}
+.pulse{animation:pulse 1s ease-in-out infinite}
+.flash{animation:flash .5s steps(1) infinite}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes flash{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse,.flash{animation:none}}
+
+/* mini screens, 4:3 like the real panel */
+.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.view{display:flex;flex-direction:column;gap:5px;min-width:0}
+.scr{aspect-ratio:4/3;border-radius:6px;border:3px solid #2b2b30;position:relative;overflow:hidden;background:var(--screen-bg);color:#fff;font-family:var(--mono)}
+.scr.eyes{background:var(--screen-orange)}
+.scr.eyes i{position:absolute;top:20%;width:11%;height:32%;background:#000}
+.scr.eyes i:first-child{left:16%}.scr.eyes i:last-child{right:16%}
+.scr .t{position:absolute;left:8%;font-size:clamp(.45rem,1.5vw,.66rem);color:#9a958f;white-space:nowrap}
+.scr .big{position:absolute;left:8%;font-family:var(--display);font-weight:700;color:var(--s-work);font-size:clamp(.85rem,2.6vw,1.25rem)}
+.scr .clock{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1rem,3.6vw,1.7rem)}
+.scr .bar{position:absolute;top:0;left:0;right:0;height:4%;background:var(--s-work)}
+.scr .lvl{position:absolute;bottom:22%;width:12%;border-radius:2px;background:var(--s-done)}
+.view b{font-family:var(--display);font-size:1.1rem}
+.view span{font-size:.86rem;color:var(--muted)}
+
+/* troubleshooting */
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+details+details{margin-top:-4px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style-position:inside}
+details>div{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+details[open] summary{color:var(--accent)}
+
+footer{color:var(--muted);font-size:.86rem;text-align:center;display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr}
+  .hero img{order:-1}
+  .grid{grid-template-columns:1fr}
+  .views{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lights{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .step::before{width:34px;height:34px;font-size:1.2rem}
+  .rows li{grid-template-columns:90px 1fr}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Merry Christmas, Aaron</span>
+    <h1>Meet Clawd</h1>
+    <p>Your new desk companion. Clawd blinks and glances around, chirps when you pet it, and lights up to tell you what Claude Code is doing, with a chime when Claude needs you.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#setup">Set up</a><a href="#light">Status light</a><a href="#touch">Touch</a><a href="#phone">Phone page</a><a href="#help">Help</a>
+    </nav>
+  </div>
+  <img src="img/clawd.png" alt="Clawd, a small orange creature with a screen for a face, showing two eyes" width="1200" height="820">
+</header>
+
+<section id="setup">
+  <span class="eyebrow">About 5 minutes</span>
+  <h2>Set up</h2>
+  <ol class="steps">
+
+    <li class="step">
+      <div class="card">
+        <h3>Plug it in</h3>
+        <p>Plug Clawd into USB-C power: your computer, or a good phone charger. It wakes up straight away. There's no power button.</p>
+        <p class="note">The first time it's switched on, Clawd has a little surprise for you. Give it a minute.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="card">
+        <h3>Put Clawd on your Wi-Fi</h3>
+        <ol>
+          <li>On your phone, open Wi-Fi settings and join <b>Clawd</b>. The password is <code class="i">clawd1234</code>.</li>
+          <li>If your phone says there's no internet, choose to stay connected.</li>
+          <li>Tap the button below, type your home Wi-Fi name and password, and tap <b>Save and restart</b>.</li>
+        </ol>
+        <a class="btn" href="http://192.168.4.1/setup">Open Clawd's Wi-Fi setup</a>
+        <p class="note">Clawd needs 2.4 GHz Wi-Fi, which almost every home router provides. Once it restarts, your phone goes back to your home Wi-Fi and Clawd's clock shows the time.</p>
+        <p class="note">Skip this step if Clawd will always be plugged into the computer you code on: it works over the USB cable alone.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="card">
+        <h3>Connect it to Claude Code</h3>
+        <p>On your computer, in Claude Code, paste this and press Enter:</p>
+        <div class="code"><code id="c-plugin">/plugin install clawd --marketplace cliddy1005/clawd-helpers</code><button type="button" data-copy="c-plugin">Copy</button></div>
+        <p>Then quit and reopen Claude Code. To check it's working, ask Claude: <b>"test Clawd"</b>. Clawd runs through its lights and chimes.</p>
+        <span class="or">Using opencode instead?</span>
+        <p>Run this in Terminal (Mac or Linux), then restart opencode:</p>
+        <div class="code"><code id="c-oc">curl -fsSL https://raw.githubusercontent.com/cliddy1005/clawd-helpers/main/install.sh | sh -s -- --opencode</code><button type="button" data-copy="c-oc">Copy</button></div>
+        <p class="note">Nothing runs in the background. Claude Code tells Clawd what's happening over Wi-Fi and, when it's plugged into this computer, over USB too. For USB, use a USB-C data cable: some cables only charge.</p>
+      </div>
+    </li>
+
+  </ol>
+</section>
+
+<section id="light">
+  <h2>The status light</h2>
+  <div class="card">
+    <p>The dot in the top-right corner of Clawd's screen shows what Claude Code is doing.</p>
+    <div class="lights">
+      <div class="light"><span class="lamp" style="background:var(--s-idle)"></span><b>Blue</b><span>Idle</span></div>
+      <div class="light"><span class="lamp pulse" style="background:var(--s-work)"></span><b>Amber</b><span>Working</span></div>
+      <div class="light"><span class="lamp flash" style="background:var(--s-wait)"></span><b>Red</b><span>Needs you: Clawd shows "Claude needs you" and chimes</span></div>
+      <div class="light"><span class="lamp" style="background:var(--s-done)"></span><b>Green</b><span>Done, with a chime and a happy squish</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="grid">
+  <section id="touch" class="card">
+    <h2>Touch</h2>
+    <ul class="rows">
+      <li><b>Tap</b><span>Pet Clawd. It squishes its eyes and chirps.</span></li>
+      <li><b>Swipe</b><span>Left or right to change view.</span></li>
+      <li><b>Hold</b><span>Jump straight to the Claude status view.</span></li>
+      <li><b>Tap an alert</b><span>Dismiss "Claude needs you".</span></li>
+    </ul>
+  </section>
+
+  <section id="sound" class="card">
+    <h2>Sound</h2>
+    <ul class="rows">
+      <li><b>Level</b><span>Swipe to Settings and tap to step through High, Medium, Low and Off. Clawd remembers it.</span></li>
+      <li><b>Knob</b><span>The small knob on the speaker inside the back sets the loudest it can go. Turn it with a small screwdriver.</span></li>
+    </ul>
+    <p class="muted">Ask Claude to <b>"play test chimes on Clawd"</b> while you turn the knob.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Views</h2>
+    <div class="views">
+      <div class="view">
+        <div class="scr eyes" aria-hidden="true"><i></i><i></i></div>
+        <b>Eyes</b><span>Clawd's face. Tap to pet.</span>
+      </div>
+      <div class="view">
+        <div class="scr" aria-hidden="true"><span class="bar"></span><span class="t" style="top:12%">CLAUDE CODE</span><span class="big" style="top:28%">Working...</span><span class="t" style="top:62%">my-project</span><span class="t" style="top:80%">for 2m 14s</span></div>
+        <b>Claude status</b><span>State, project and Claude's last message.</span>
+      </div>
+      <div class="view">
+        <div class="scr" aria-hidden="true"><span class="clock">09:41</span></div>
+        <b>Clock</b><span>UK time, once Clawd is on Wi-Fi.</span>
+      </div>
+      <div class="view">
+        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">ON HOME WI-FI</span><span class="t" style="top:34%;color:#fff">clawd.local</span><span class="t" style="top:52%;color:#fff">192.168.1.42</span><span class="t" style="top:78%">USB: connected</span></div>
+        <b>Info</b><span>Wi-Fi, address and USB link.</span>
+      </div>
+      <div class="view">
+        <div class="scr" aria-hidden="true"><span class="t" style="top:10%">SETTINGS</span><span class="t" style="top:36%;color:#fff">Sound  High</span><span class="lvl" style="left:8%;height:12%"></span><span class="lvl" style="left:24%;height:20%"></span><span class="lvl" style="left:40%;height:28%"></span></div>
+        <b>Settings</b><span>Tap to change the sound level.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="phone" class="card wide">
+    <h2>Clawd's phone page</h2>
+    <p>On any phone or computer on the same Wi-Fi as Clawd, open:</p>
+    <a class="btn ghost" href="http://clawd.local">clawd.local</a>
+    <ul class="plain">
+      <li>Pet Clawd, change its face colour and how lively it is</li>
+      <li>Draw on its screen with your finger, or type messages onto it</li>
+      <li>Set a startup screen: your own text and colours, or a photo</li>
+      <li>Change the sound level and turn the screen off for the night</li>
+      <li>Change Clawd's Wi-Fi, or replay the birthday show</li>
+    </ul>
+    <p class="note">If <code class="i">clawd.local</code> doesn't open, swipe to Clawd's Info view and type the number it shows (like <code class="i">192.168.1.42</code>) into your browser instead.</p>
+  </section>
+</div>
+
+<section id="help">
+  <h2>If something's not right</h2>
+  <div>
+    <details>
+      <summary>The screen stays black</summary>
+      <div>
+        <p>Unplug Clawd, wait a few seconds and plug it back in. Make sure nothing presses on the back of the case while it starts: the board has a small button that, held at power-on, keeps the screen black.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Clawd made its own "Clawd" Wi-Fi again</summary>
+      <div>
+        <p>It couldn't join your home Wi-Fi: maybe the password changed, or the router was off. Do step 2 again. Clawd keeps trying your saved Wi-Fi each time it's switched on.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The light doesn't change when Claude works</summary>
+      <div>
+        <p>Restart Claude Code after installing the plugin, then ask Claude to <b>"test Clawd"</b>. It finds out whether Clawd can be reached over Wi-Fi or USB and tells you what to fix.</p>
+        <p>If <code class="i">clawd.local</code> doesn't work on your network, tell Claude the number on Clawd's Info view: it can set Clawd's address for you.</p>
+      </div>
+    </details>
+    <details>
+      <summary>There's a high-pitched whine</summary>
+      <div>
+        <p>That's electrical noise from the power supply reaching the speaker. Try a different charger: a good-brand phone charger, a laptop's USB port or a power bank is usually silent. Cheap chargers and USB sockets built into plugs are the usual cause.</p>
+      </div>
+    </details>
+    <details>
+      <summary>No sound</summary>
+      <div>
+        <p>Swipe to Settings and tap until it says High. If it's still quiet, turn the knob on the speaker inside the back.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Start Wi-Fi again from scratch</summary>
+      <div>
+        <p>Open <code class="i">clawd.local/forget</code> (or the number from the Info view, then <code class="i">/forget</code>). Clawd forgets your Wi-Fi and makes its own "Clawd" network again, ready for step 2.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Looking after Clawd</h2>
+  <ul class="plain">
+    <li>The back is held on by magnets. Pull gently from an arm to open it.</li>
+    <li>Keep it out of hot cars and direct sun: the plastic softens at about 55 °C.</li>
+    <li>Keep bank cards away from the back: the magnets are strong.</li>
+    <li>Wipe the screen with a dry, soft cloth.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Made by hand for Aaron. Code and helpers: <a href="https://github.com/cliddy1005/clawd-helpers">github.com/cliddy1005/clawd-helpers</a></p>
+  <p>Clawd is a fan-made desk companion. Not affiliated with or endorsed by Anthropic.</p>
+</footer>
+
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { b.textContent = 'Select'; });
+  });
+});
+</script>
+</body>
+</html>
